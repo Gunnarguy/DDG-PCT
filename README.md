@@ -17,13 +17,12 @@ Interactive web app for the active **Burney Falls → Ash Camp** PCT section hik
 The route begins at the actual Burney Falls PCT access at PCTA mile 1420.653 and
 ends at the official Ash Camp pickup at PCTA mile 1472.497. The PCTA January
 2026 centerline measures 51.844 miles. The checked-in map geometry measures
-51.664 miles, while the active crop of Gunnar’s supplied Garmin export measures
-51.153 miles and supplies the normalized elevation model. An arbitrary “mile
-52” is not a vehicle exit.
+51.834 miles, and USGS 3DEP supplies the normalized elevation model. An
+arbitrary “mile 52” is not a vehicle exit.
 
-The eight legs are 5.609 / 8.678 / 12.591 / 5.369 / 3.789 / 6.350 /
-5.604 / 3.854 miles. Day 2 ends at a screened USFS dry camp. Day 3 is a
-supported day-pack traverse to an exact Bartle Gap extraction/re-entry pin;
+The eight legs are 5.609 / 8.678 / 13.933 / 4.027 / 3.789 / 6.350 /
+5.604 / 3.854 miles. Day 2 ends at a screened USFS dry camp. Day 3 is an
+overnight-pack traverse to Moosehead Creek camp (public land);
 Day 2 has the largest climb and Day 7 has the largest knee-load descent. The
 supplied Garmin source course measures 80.826 miles; the old 82.898-mile app
 crop is a different excluded reference geometry. Neither is the active trip.
@@ -51,7 +50,7 @@ DDG-PCT/
 │   │   ├── App.jsx                   # Main orchestration
 │   │   ├── hike_data.json            # GPS route + camps (48k lines, GENERATED)
 │   │   ├── components/
-│   │   │   ├── TrailMap.jsx          # MapLibre + Deck.gl
+│   │   │   ├── TrailMap.jsx          # MapLibre
 │   │   │   ├── Sidebar.jsx           # 6-tab mission control
 │   │   │   ├── ElevationProfile.jsx  # d3 elevation chart
 │   │   │   └── GearPlanner.jsx       # RPG-style loadout
@@ -79,8 +78,8 @@ node scripts/validate_water_sources.mjs # Compare itinerary vs PCT Water Report
 ## 📊 Data Pipeline
 
 1. **Trip facts and unresolved decisions**: `src/data/tripFacts.js`
-2. **Map geometry**: checked-in 51.664-mile app crop → `hike_data.json`
-3. **Elevation contract**: canonical user GPX → 25m resampling → 200m smoothing → continuous 20ft hysteresis
+2. **Map geometry**: checked-in 51.834-mile app crop → `hike_data.json`
+3. **Elevation contract**: USGS 3DEP → 25m resampling → 200m smoothing → continuous 20ft hysteresis
 4. **Current field conditions**: official closures, PCT Water Report, NIFC, and AQI feeds
 5. **Narrative context**: `Original-DDG-PCT-PDF.txt` (preserved, not treated as measured geometry)
 6. **UI content**: `planContent.js` + `resourcesIndex.js`
@@ -104,6 +103,8 @@ All environment variables live in `pct-hike-viz/.env`:
 | Variable | Purpose |
 |----------|---------|
 | `VITE_HIKE_DATA_VERSION` | Cache-busts `hike_data.json` so browsers pull the latest mission geometry. |
+| `VITE_SUPABASE_URL` | Supabase project URL. Needed with `VITE_SUPABASE_ANON_KEY`; without them the app runs offline. |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon key. Needed with `VITE_SUPABASE_URL`; without them the app runs offline. |
 | `AIRNOW_API_KEY` | Optional Supabase Edge Function secret for EPA AirNow observations. Without it, the function clearly labels its Open-Meteo CAMS fallback. |
 
 The repository ships with placeholder values—replace them with your own keys before production. Free AirNow API keys are available at [AirNow.gov](https://docs.airnowapi.org/). 
@@ -113,7 +114,7 @@ The repository ships with placeholder values—replace them with your own keys b
 | Pattern | Usage |
 |---------|-------|
 | Lazy loading | `TrailMap` via `React.lazy()` for instant Sidebar render |
-| Heavy memoization | `useMemo` for `campPoints`, `routeSegments`, `deckLayers` |
+| Heavy memoization | `useMemo` for `campPoints`, `routeSegments` |
 | PropTypes | Required on all components; match existing shapes |
 | Emoji markers | ⛺💧📡 lightweight divs; extend `getTransportIcon()` |
 
@@ -129,7 +130,7 @@ The repository ships with placeholder values—replace them with your own keys b
 ## 🗺️ Map Stack
 
 - **Basemaps**: `nst-guide/osm-liberty-topo` (no API keys needed)
-- **Trail rendering**: Deck.gl `PathLayer` with `hikingTrail` geometry
+- **Trail rendering**: MapLibre line layer with `hikingTrail` geometry
 - **Markers**: Extend `driveSegments`/`transport`/`waterSources` arrays
 
 ## 📌 Sharp Edges
@@ -137,7 +138,6 @@ The repository ships with placeholder values—replace them with your own keys b
 - **Offline dev**: Shows blank map tiles (remote-hosted styles)
 - **Git diffs**: `hike_data.json` changes are huge — commit with "regenerated" notes
 - **Elevation data**: `ElevationProfile` expects `hikingTrail[i][2]` for elevation
-- **`pct-hike-planner/`**: Placeholder directory, no active code
 
 ## 🧭 The DDG Team
 
@@ -154,11 +154,11 @@ The repository ships with placeholder values—replace them with your own keys b
 
 ## 🎯 Status
 
-✅ **Route synchronized**: 51.844 official / 51.664 Garmin miles to Ash Camp over eight hiking days
-✅ **Terrain synchronized**: +6,524/−7,050 feet, 6,129-foot normalized high point, exact daily loads
-✅ **Private corridor resolved**: 12.591-mile supported day-pack traverse to Bartle Gap; no private-land campsite assumption
+✅ **Route synchronized**: 51.844 official / 51.834 measured-geometry miles to Ash Camp over eight hiking days
+✅ **Terrain synchronized**: +6,244/−6,795 feet, 6,134-foot normalized high point, exact daily loads
+✅ **Private corridor resolved**: 13.933-mile overnight-pack traverse to Moosehead Creek camp (public land); no private-land campsite assumption
 ✅ **Condition backend live**: daily protected water, wildfire, smoke/AQI, weather, and agency-source snapshot
-⚠️ **Operational gates**: book/verify the Bartle driver, road, gate, legal overnight, and exact re-entry; ground-check camps; verify Lake Britton, current restrictions, FS Road 38N11, and both United bookings
+⚠️ **Operational gates**: ground-check camps; verify Lake Britton, current restrictions, FS Road 38N11, and both United bookings
 
 ---
 
