@@ -21,7 +21,7 @@ Then in Xcode:
 
 ## What's Built
 
-- **8-tab mission control**: Mission, Prep, Map, Itinerary, Safety, Gear, Ops Log, Info
+- **5-tab mission control**: Mission, Plan, Map, Field, Gear
 - **SwiftData models** mirroring the web app's Supabase tables + bundled trail data
 - **Offline-first sync engine** with exponential backoff for Supabase free tier 503s
 - **Network monitor** that auto-triggers sync when connectivity returns

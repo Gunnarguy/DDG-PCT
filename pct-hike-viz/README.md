@@ -17,7 +17,7 @@ active metrics.
 
 | Repo | How it is used |
 | ---- | -------------- |
-| [`nst-guide/web`](https://github.com/nst-guide/web) | Architecture inspiration. The app pairs `react-map-gl` + `deck.gl` just like the reference site, enabling rich overlays alongside MapLibre-powered basemaps. |
+| [`nst-guide/web`](https://github.com/nst-guide/web) | Architecture inspiration. The app uses `react-map-gl` with MapLibre-powered basemaps and overlays. |
 | [`nst-guide/osm-liberty-topo`](https://github.com/nst-guide/osm-liberty-topo) | All basemap styles are pulled directly from this repo (`style.json`, `style-hybrid.json`, `style-aerial.json`, `style-fstopo.json`). The UI lets you toggle among them on the fly. |
 | [`nst-guide/openmaptiles`](https://github.com/nst-guide/openmaptiles) | Vector tiles served through the Liberty style (and ultimately `tiles.nst.guide`) originate from this fork. That means trails, roads, and labels reflect the custom schema. |
 | [`nst-guide/terrain`](https://github.com/nst-guide/terrain) | The hillshade + Terrain RGB layers referenced inside the Liberty styles come from this repo’s elevation pipeline. |
@@ -27,7 +27,7 @@ active metrics.
 
 ## Guided tour
 
-* **Deck.gl route layer** – multicolor segments show the active GPS-derived daily mileage.
+* **MapLibre route layer** – multicolor segments show the active GPS-derived daily mileage.
 * **Interactive markers** – tap camps, the Bartle support transfer, or pickups to view day-specific notes, terrain, water, and verification requirements.
 * **Schedule context** – eight hiking days are active; September 6 is contingency and the longer route is future reference only.
 * **Travel, food carry, permits, and extraction** – Day 3 uses an exact Bartle Gap pickup/re-entry; the trip ends at the official Ash Camp pin on rough FS Road 38N11.
@@ -40,7 +40,7 @@ npm install
 npm run dev
 ```
 
-Open the printed URL (usually `http://localhost:5173`) and start exploring. Build with `npm run build` for a production bundle (expect large chunks because of MapLibre + deck.gl).
+Open the printed URL (usually `http://localhost:5173`) and start exploring. Build with `npm run build` for a production bundle (expect large chunks because of MapLibre).
 
 ### Supabase setup (realtime ops log + gear)
 

@@ -14,8 +14,9 @@ _Compiled from Original-DDG-PCT narrative notes + supporting resources_
 ## 1. Executive Snapshot
 
 - **Primary window:** Sat **29 Aug** → Sat **5 Sep 2026**; Sun **6 Sep** is contingency.
-- **Mileage:** **51.844 PCTA 2026 miles** / **51.664 cropped Garmin miles** over eight hiking days, averaging 6.48 official mi/day; longest day **12.591 miles with day packs**.
-- **Terrain:** approximately **+6,524/−7,050 ft**, with a **6,129 ft** normalized high point.
+- **Mileage:** **51.844 PCTA 2026 miles** / **51.834 miles of measured centerline geometry** over eight hiking days, averaging 6.48 official mi/day; longest day **13.933 miles with full packs**.
+- **Terrain:** approximately **+6,244/−6,795 ft**, with a **6,134 ft** normalized high point.
+- **Correction, 2026-09-23:** the Bartle Gap support plan described below was retired on 2026-08-05 (see "The Day 3 decision" in the source of truth). Day 3 is a 13.933-mile full-pack traverse to Moosehead Creek camp (public land) and Day 4 is 4.027 miles.
 - **Finish:** **Ash Camp**, PCTA 2026 mile **1472.497** / route mile **51.844**, at **41.1170914, -122.0606252**.
 - **Future option:** The supplied Garmin course measures 80.826 miles; the old app crop measures 82.898 miles. Both are reference-only and not part of this itinerary.
 - **Team plan:** Working schedule UA481 lands at **SJC at 10:36 PM PDT Aug 28**. Sleep near SJC, then Mikaela drives the group north around **5:00–5:30 AM Aug 29**.

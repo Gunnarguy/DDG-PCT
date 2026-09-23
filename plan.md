@@ -12,6 +12,9 @@ miles / 51.664 cropped Garmin miles from Burney Falls access to Ash Camp over
 eight hiking days. The remaining geometry to Castle Crags is preserved for a
 future trip with a longer vacation window.
 
+Correction, 2026-09-23: the source of truth now measures the checked-in PCTA
+centerline geometry at 51.834 miles; the Garmin crops are comparison evidence only.
+
 ## 1. Investigation Findings
 
 ### Is 'nst-guide' a library?
